@@ -1,0 +1,13 @@
+---
+const { title = 'hfitzp.com', tagline = 'Personal blog' } = Astro.props;
+---
+
+<header>
+  <p class="name">{title}</p>
+  <p class="tagline">{tagline}</p>
+
+  <nav aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/#posts">Posts</a>
+  </nav>
+</header>

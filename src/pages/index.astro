@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
+import '../styles/global.css';
+
+const posts = (await getCollection('posts')).sort(
+  (left, right) => right.data.pubDate.getTime() - left.data.pubDate.getTime(),
+);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hfitzp.com</title>
+    <meta name="description" content="Personal blog" />
+  </head>
+  <body>
+    <div class="container">
+      <Header title="hfitzp.com" tagline="Personal blog" />
+
+      <section class="intro" aria-label="Introduction">
+        <p>
+          I use this space to write about topics that I am interested in learning and sharing.
+        </p>
+        <p>
+          Feel free to <a href="https://www.linkedin.com/in/hughfitz/">reach out</a> if you find anything like this interesting and want to chat!
+        </p>
+      </section>
+      <PostList posts={posts} />
+    </div>
+  </body>
+</html>
