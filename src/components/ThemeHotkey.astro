@@ -1,0 +1,56 @@
+<script is:inline>
+  const STORAGE_KEY = 'theme-preference';
+
+  const getSystemTheme = () =>
+    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+  const getEffectiveTheme = () => {
+    const explicit = document.documentElement.getAttribute('data-theme');
+
+    if (explicit === 'light' || explicit === 'dark') {
+      return explicit;
+    }
+
+    return getSystemTheme();
+  };
+
+  const applySavedTheme = () => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  };
+
+  const shouldIgnoreKeyPress = (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) {
+      return true;
+    }
+
+    const target = event.target;
+
+    if (!(target instanceof HTMLElement)) {
+      return false;
+    }
+
+    const tagName = target.tagName;
+    return (
+      target.isContentEditable ||
+      tagName === 'INPUT' ||
+      tagName === 'TEXTAREA' ||
+      tagName === 'SELECT'
+    );
+  };
+
+  applySavedTheme();
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() !== 'd' || shouldIgnoreKeyPress(event)) {
+      return;
+    }
+
+    const nextTheme = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    localStorage.setItem(STORAGE_KEY, nextTheme);
+  });
+</script>

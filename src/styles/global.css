@@ -4,6 +4,7 @@
   --muted: #777;
   --border: #dedede;
   --code-background: #f0f0f0;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -13,7 +14,26 @@
     --muted: #aaaaaa;
     --border: #2b2d31;
     --code-background: #1b1d21;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme='light'] {
+  --background: #fafafa;
+  --text: #181818;
+  --muted: #777;
+  --border: #dedede;
+  --code-background: #f0f0f0;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --background: #111214;
+  --text: #e8e8e8;
+  --muted: #aaaaaa;
+  --border: #2b2d31;
+  --code-background: #1b1d21;
+  color-scheme: dark;
 }
 
 /* -------------------------
@@ -32,7 +52,6 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  color-scheme: light dark;
 
   font-family:
     -apple-system,

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ThemeHotkey from '../components/ThemeHotkey.astro';
 
 interface Props {
   title: string;
@@ -26,6 +27,8 @@ const formattedDate = new Intl.DateTimeFormat('en', {
     <meta name="description" content={description} />
   </head>
   <body>
+    <ThemeHotkey />
+
     <div class="container">
       <a class="back" href="/">Back</a>
 
